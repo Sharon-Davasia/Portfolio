@@ -3,8 +3,8 @@ import { useRef, type PointerEvent } from "react";
 import { usePointerFine } from "../lib/motion";
 
 /**
- * Editorial matte 3D studio sculpture composition for the hero frame.
- * Preserves cursor parallax, offset binding frame, and metadata overlay.
+ * Editorial hero portrait frame.
+ * Preserves cursor parallax, offset binding frame, and clean metadata overlay.
  */
 export function ProfileVisual() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -17,8 +17,8 @@ export function ProfileVisual() {
   const springX = useSpring(mx, { stiffness: 90, damping: 22, mass: 0.6 });
   const springY = useSpring(my, { stiffness: 90, damping: 22, mass: 0.6 });
 
-  const imageX = useTransform(springX, [0, 1], ["-10px", "10px"]);
-  const imageY = useTransform(springY, [0, 1], ["-8px", "8px"]);
+  const imageX = useTransform(springX, [0, 1], ["-6px", "6px"]);
+  const imageY = useTransform(springY, [0, 1], ["-5px", "5px"]);
   const highlightX = useTransform(springX, [0, 1], ["28%", "72%"]);
   const highlightY = useTransform(springY, [0, 1], ["24%", "76%"]);
 
@@ -52,16 +52,16 @@ export function ProfileVisual() {
         initial={{ opacity: 0, scale: 1.035 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1], delay: 0.95 }}
-        className="relative aspect-[4/5] w-full overflow-hidden border border-line bg-sage-50 sm:aspect-[5/6]"
+        className="relative aspect-[4/3] w-full overflow-hidden border border-line bg-sage-50"
       >
-        {/* studio 3D render */}
+        {/* color-graded original portrait */}
         <motion.div
-          className="absolute inset-[-3%]"
+          className="absolute inset-[-2%]"
           style={{ x: reduced ? 0 : imageX, y: reduced ? 0 : imageY }}
         >
           <img
-            src="/images/hero-visual.png"
-            alt="Minimalist matte 3D ceramic and limestone sculptural composition in sage, ivory, and charcoal"
+            src="/images/hero-portrait.png"
+            alt="Sharon K Davasia portrait"
             className="h-full w-full object-cover object-center"
             loading="eager"
             decoding="async"
@@ -71,19 +71,19 @@ export function ProfileVisual() {
         {/* subtle palette-harmonizing atmospheric highlight */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute h-[65%] w-[65%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-55 mix-blend-soft-light blur-3xl"
+          className="pointer-events-none absolute h-[65%] w-[65%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 mix-blend-soft-light blur-3xl"
           style={{
             left: highlightX,
             top: highlightY,
             background:
-              "radial-gradient(circle, rgba(252,252,250,0.85) 0%, rgba(233,237,228,0.25) 50%, transparent 75%)",
+              "radial-gradient(circle, rgba(252,252,250,0.8) 0%, rgba(233,237,228,0.2) 50%, transparent 75%)",
           }}
         />
 
         {/* fine inner veil for bottom bar legibility */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-paper/55 via-paper/15 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-paper/55 via-paper/15 to-transparent"
         />
 
         {/* in-frame metadata */}
@@ -91,15 +91,15 @@ export function ProfileVisual() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.9, delay: 1.6 }}
-          className="absolute inset-x-0 bottom-0 flex items-end justify-between border-t border-line/80 bg-paper/75 px-4 py-3 backdrop-blur-sm"
+          className="absolute inset-x-0 bottom-0 flex items-end justify-between border-t border-line/80 bg-paper/75 px-4 py-2.5 backdrop-blur-sm"
         >
           <div className="font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.14em] text-ink-mute">
-            <div>Studio Still — 01</div>
-            <div className="text-ink-faint">Equilibrium / 2026</div>
+            <div>Sharon K Davasia</div>
+            <div className="text-ink-faint">Portrait / 2026</div>
           </div>
           <div className="text-right font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.14em] text-ink-faint">
-            <div>28.83° N</div>
-            <div>78.77° E</div>
+            <div>AI / ML</div>
+            <div>Full-stack</div>
           </div>
         </motion.div>
       </motion.div>
