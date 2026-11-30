@@ -157,8 +157,8 @@ export function Hero() {
           </div>
 
           {/* ---------------- Right: profile visual ---------------- */}
-          <div className="relative lg:col-span-5 xl:col-span-4 xl:col-start-9 lg:pt-6">
-            <motion.div style={{ y: visualY }} className="relative mx-auto max-w-[22rem] lg:mx-0 lg:ml-auto lg:max-w-[24rem]">
+          <div className="relative lg:col-span-5 xl:col-span-5 lg:pt-10">
+            <motion.div style={{ y: visualY }} className="relative mx-auto max-w-[26rem] lg:mx-0 lg:ml-auto lg:max-w-[29rem]">
               <ProfileVisual />
 
               {/* rotating technical label */}
