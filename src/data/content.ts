@@ -24,8 +24,10 @@ export const navLinks = [
   { id: "contact", label: "Contact", index: "04" },
 ] as const;
 
+/** External action link shown alongside a project entry. */
 export type ProjectLink = { label: string; href: string };
 
+/** Portfolio case study or project entry rendered in the Work section. */
 export type Project = {
   slug: string;
   title: string;
@@ -106,6 +108,7 @@ export const projects: Project[] = [
   },
 ];
 
+/** Internship or work experience timeline entry. */
 export type Experience = {
   role: string;
   org: string;

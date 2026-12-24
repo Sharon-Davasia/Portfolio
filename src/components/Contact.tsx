@@ -36,6 +36,8 @@ export function Contact() {
         {/* large arc accent */}
         <svg
           viewBox="0 0 1200 600"
+          aria-hidden="true"
+          focusable="false"
           className="absolute inset-x-0 bottom-0 h-auto w-full opacity-[0.5]"
           preserveAspectRatio="xMidYMax slice"
         >
@@ -196,7 +198,11 @@ export function Contact() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.5rem] uppercase tracking-[0.14em] text-ink-faint">
             <span>Designed & built by hand</span>
             <span className="hidden h-3 w-px bg-line sm:block" />
-            <a href="#hero" className="link-quiet font-mono text-[0.5rem] uppercase tracking-[0.14em]">
+            <a
+              href="#hero"
+              aria-label="Back to top of page"
+              className="link-quiet font-mono text-[0.5rem] uppercase tracking-[0.14em]"
+            >
               Back to top ↑
             </a>
           </div>
