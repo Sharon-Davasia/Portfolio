@@ -184,10 +184,20 @@ export function Nav() {
                   {profile.email}
                 </a>
                 <div className="flex items-center gap-4 font-mono text-[0.625rem] uppercase tracking-[0.14em] text-ink-faint">
-                  <a href={profile.github} target="_blank" rel="noreferrer noopener">
+                  <a
+                    href={profile.github}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label="GitHub profile"
+                  >
                     GitHub
                   </a>
-                  <a href={profile.linkedin} target="_blank" rel="noreferrer noopener">
+                  <a
+                    href={profile.linkedin}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label="LinkedIn profile"
+                  >
                     LinkedIn
                   </a>
                   <span>IST {time}</span>
