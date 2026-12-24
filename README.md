@@ -18,8 +18,7 @@ npm run build    # type-check + production build → dist/
 npm run preview  # serve the production build
 ```
 
-No environment variables, no backend, no external assets. Every preview graphic is
-original inline SVG/CSS, so the site loads fast and stays consistent offline.
+No environment variables, no backend, no external CDN dependencies. Visual assets live locally under `public/images/` so the site stays fast and self-contained.
 
 ---
 
@@ -37,10 +36,10 @@ src/
    ├─ Nav.tsx               condensed-on-scroll nav, active indicator, mobile overlay
    ├─ Chrome.tsx            scroll progress bar, section rail, crosshair accent
    ├─ Hero.tsx              choreographed entrance, asymmetric editorial grid
-   ├─ ProfileVisual.tsx     abstract portrait composition (no invented face)
+   ├─ ProfileVisual.tsx     framed hero portrait with cursor parallax
    ├─ Ticker.tsx            kinetic separator, pauses on hover
    ├─ Work.tsx              featured editorial projects + compact rows
-   ├─ ProjectVisual.tsx     original per-project SVG previews
+   ├─ ProjectVisual.tsx     palette-matched matte 3D studio project renders
    ├─ Experience.tsx        timeline with a scroll-drawn rail
    ├─ About.tsx             scroll-lit statement, toolkit, credentials
    ├─ Contact.tsx           closing CTA, socials, footer
@@ -87,8 +86,7 @@ One motion language, defined in `src/lib/motion.ts` and used everywhere:
 - Semantic landmarks, one `<h1>`, skip link, visible focus rings, `aria-current` on nav, and
   labelled links — all interactive states are keyboard reachable.
 - No scroll-jacking; native smooth scrolling only, and `scroll-mt` offsets for anchored sections.
-- Self-hosted fonts with `font-display: swap`; below-the-fold work is CSS/SVG only, so there are
-  no network-blocking images.
+- Self-hosted fonts with `font-display: swap`; hero portrait loads eagerly while project previews lazy-load with async decoding.
 
 ---
 
@@ -98,8 +96,8 @@ All copy lives in `src/data/content.ts`. Update a project, role, or skill group 
 section picks it up.
 
 Social links point at the live profiles: GitHub `Sharon-Davasia` and the LinkedIn profile listed on
-the résumé. Project "Repository / Live demo" links currently point to the GitHub profile —
-swap in the exact repo URLs in `content.ts` as each project is published.
+the résumé. Featured deployments (`CardioAssist` and `NeuroGrid`) link directly to their live
+Vercel previews via the `Live view` buttons.
 
 ---
 
